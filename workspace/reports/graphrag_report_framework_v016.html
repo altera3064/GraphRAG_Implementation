@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GraphRAG Report Framework v016</title>
+  <style>
+    :root{
+      --bg:#f6f8fc; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+      --blue:#2563eb; --green:#16a34a; --orange:#f97316;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.62}
+    main{max-width:1500px;margin:0 auto;padding:24px 18px 80px}
+    .hero{border-radius:22px;padding:24px;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 55%,#0ea5e9 100%)}
+    .hero h1{margin:0 0 8px;font-size:34px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12)}
+    .section{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+    h2{margin:0 0 10px;font-size:26px}
+    h3{margin:14px 0 8px;font-size:18px}
+    p{margin:8px 0}
+    .muted{color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+    .step{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;padding:12px;margin:10px 0;background:#fbfdff}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{border-bottom:1px solid #edf2f7;padding:8px;text-align:left;vertical-align:top;font-size:13px}
+    th{background:#f8fafc}
+    pre{margin:8px 0 0;white-space:pre-wrap;background:#0b1220;color:#dbeafe;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.55}
+    figure{margin:12px 0}
+    figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+    .viz img{width:100%;height:auto;border-radius:10px;border:1px solid #dbe1ea;background:#fff}
+    .viz-figure{position:relative}
+    .viz-label{
+      position:absolute;
+      padding:5px 8px;
+      font-size:12px;
+      line-height:1.3;
+      border-radius:8px;
+      color:#0f172a;
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(15,23,42,.18);
+      box-shadow:0 1px 3px rgba(15,23,42,.12);
+      max-width:260px;
+    }
+    .note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:13px}
+    @media (max-width:980px){.grid2,.grid4{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>GraphRAG Implementation Report (Framework v016)</h1>
+    <div class="chips">
+      <span class="chip">Corpus: output-only 50K</span>
+      <span class="chip">Index snapshot: 79 docs / 80 text units</span>
+      <span class="chip">Graph: 607 entities / 438 relationships / 58 communities</span>
+      <span class="chip">Evaluation: q000, q001 → C0/C2/TS/SS</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. Methods</h2>
+
+    <h3>3.1 GraphRAG Workflow</h3>
+    <p class="muted">This section tracks one real source document through each GraphRAG stage so you can see how raw text becomes graph evidence and final answers.</p>
+    <p class="muted">→ 이 섹션은 실제 원문 문서 하나가 GraphRAG의 각 단계에서 어떻게 변환되어 그래프 근거와 최종 답변으로 이어지는지를 보여줍니다.</p>
+
+    <div class="step">
+      <h3>3.1.1 Source Document Preparation</h3>
+      <ul>
+        <li>Source path: <code>workspace/input_output_50k</code></li>
+        <li>Field policy: output-only corpus for higher relation-bearing density.</li>
+        <li>Final indexed document count: <strong>79</strong>.</li>
+      </ul>
+      <div class="card">
+        <h3>Source example (chunk A + B combined excerpt)</h3>
+        <p><code>00012_nyk-vs-cha-0021900699.txt</code> (this document is split into 2 chunks)</p>
+        <pre>The Charlotte Hornets are back home and back in the win column.
+Terry Rozier scored 30 points and the Hornets rallied from a 13-point deficit to beat the New York Knicks 97-92 on Tuesday night and snap a season-high, eight-game losing streak.
+Charlotte (16-31) trailed by 13 points three times in the second quarter before closing within 50-47 at halftime and taking the lead for good late in the third quarter.
+of the saddest days in NBA history if not the saddest.''
+But Borrego says he still has a cherished memory of Bryant from the 2016 NBA All-Star Game in Toronto when he was a West assistant coach on San Antonio coach Gregg Popovich's staff.
+Bryant started and scored 10 points in that game that was won 196-173 by the West over the East.</pre>
+        <pre>→ 샬럿 호네츠는 홈으로 돌아와 다시 승리를 거뒀다.
+테리 로지어는 30점을 올렸고, 호네츠는 한때 13점 차까지 뒤지던 경기를 뒤집어 화요일 밤 뉴욕 닉스를 97-92로 꺾으며 시즌 최다인 8연패를 끊었다.
+샬럿(16승 31패)은 2쿼터에 세 차례나 13점 차로 밀렸지만, 전반을 50-47까지 추격한 뒤 3쿼터 후반에 결정적으로 리드를 잡았다.
+NBA 역사상 가장 슬픈 날 중 하나, 아니 어쩌면 가장 슬픈 날이었다.
+하지만 보레고는 토론토에서 열린 2016 NBA 올스타전에서 샌안토니오의 그레그 포포비치 감독 스태프로 서부 코치를 맡았던 당시, 브라이언트와의 소중한 기억을 아직도 간직하고 있다고 말했다.
+브라이언트는 그 경기에서 선발 출전해 10점을 기록했고, 경기는 서부가 동부를 196-173으로 이겼다.</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>3.1.2 Source Documents &rarr; Text Chunks</h3>
+      <ul>
+        <li>Chunk configuration: size 1200, overlap 100.</li>
+        <li>Generated text units: <strong>80</strong>.</li>
+        <li>Total token count across text units: <strong>67,133</strong> (mean 839.16).</li>
+      </ul>
+      <div class="card">
+        <h3>Text chunk example (same source split into two chunks)</h3>
+        <p><strong>Chunk A:</strong> <code>human_readable_id=11</code>, <strong>n_tokens:</strong> 1200</p>
+        <pre>The Charlotte Hornets are back home and back in the win column.
+Terry Rozier scored 30 points and the Hornets rallied from a 13-point deficit to beat the New York Knicks 97-92 on Tuesday night and snap a season-high, eight-game losing streak.
+Charlotte (16-31) trailed by 13 points three times in the second quarter before closing within 50-47 at halftime and taking the lead for good late in the third quarter.</pre>
+        <p><strong>Chunk B:</strong> <code>human_readable_id=12</code>, <strong>n_tokens:</strong> 152</p>
+        <pre>of the saddest days in NBA history if not the saddest.''
+But Borrego says he still has a cherished memory of Bryant from the 2016 NBA All-Star Game in Toronto when he was a West assistant coach on San Antonio coach Gregg Popovich's staff.
+Bryant started and scored 10 points in that game that was won 196-173 by the West over the East.</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>3.1.3 Entity and Relationship Extraction</h3>
+      <ul>
+        <li>Extracted entities: <strong>607</strong>.</li>
+        <li>Extracted relationships: <strong>438</strong>.</li>
+        <li>Entity types are primarily PERSON / ORGANIZATION / EVENT-style graph mentions.</li>
+      </ul>
+      <div class="grid2">
+        <div class="card">
+          <h3>Workflow example entity output (Charlotte sample, chunk A)</h3>
+          <table>
+            <thead><tr><th>Entity</th><th>Type</th><th>Degree</th><th>Freq</th></tr></thead>
+            <tbody>
+              <tr><td>CHARLOTTE HORNETS</td><td>ORGANIZATION</td><td>20</td><td>7</td></tr>
+              <tr><td>NEW YORK KNICKS</td><td>ORGANIZATION</td><td>10</td><td>7</td></tr>
+              <tr><td>TERRY ROZIER</td><td>PERSON</td><td>2</td><td>5</td></tr>
+              <tr><td>JULIUS RANDLE</td><td>PERSON</td><td>1</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Workflow example relationship output (Charlotte sample, chunk A/B)</h3>
+          <table>
+            <thead><tr><th>Source</th><th>Target</th><th>Description (short)</th></tr></thead>
+            <tbody>
+              <tr><td>CHARLOTTE HORNETS</td><td>NEW YORK KNICKS</td><td>Charlotte defeated New York 97-92</td></tr>
+              <tr><td>TERRY ROZIER</td><td>CHARLOTTE HORNETS</td><td>Player-team relation</td></tr>
+              <tr><td>JULIUS RANDLE</td><td>NEW YORK KNICKS</td><td>Player-team relation</td></tr>
+              <tr><td>BRYANT</td><td>2016 NBA ALL-STAR GAME</td><td>Scored 10 points in the event</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>3.1.4 Knowledge Graph Construction and Community Detection</h3>
+      <ul>
+        <li>Total communities: <strong>58</strong>.</li>
+        <li>Level distribution: <code>{0: 18, 1: 34, 2: 6}</code>.</li>
+        <li>In this run, no level-3 community instance was produced in <code>communities.parquet</code>.</li>
+      </ul>
+      <div class="card">
+        <h3>Knowledge graph examples from the same workflow sample</h3>
+        <table>
+          <thead><tr><th>Graph relation form</th><th>Edge weight</th><th>Interpretation</th></tr></thead>
+          <tbody>
+            <tr><td><code>CHARLOTTE HORNETS -(defeated)-&gt; NEW YORK KNICKS</code></td><td>9.0</td><td>Direct game-result relation repeatedly observed in the corpus.</td></tr>
+            <tr><td><code>TERRY ROZIER -(player for)-&gt; CHARLOTTE HORNETS</code></td><td>49.0</td><td>Strong player-team linkage with high recurrence.</td></tr>
+            <tr><td><code>JAMES BORREGO -(coach of)-&gt; CHARLOTTE HORNETS</code></td><td>50.0</td><td>High-weight coaching relationship in Hornets-centered subgraph.</td></tr>
+            <tr><td><code>JULIUS RANDLE -(player for)-&gt; NEW YORK KNICKS</code></td><td>19.0</td><td>Stable Knicks roster relation connected to same game narrative.</td></tr>
+            <tr><td><code>2016 NBA ALL-STAR GAME -(held in)-&gt; TORONTO</code></td><td>1.0</td><td>Low-frequency but explicit event-location edge from chunk B.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>3.1.5 Community Summarization</h3>
+      <ul>
+        <li>Community report objects generated: <strong>58</strong>.</li>
+        <li>Report store: <code>workspace/output/community_reports.parquet</code>.</li>
+      </ul>
+      <div class="grid2">
+        <div class="card">
+          <h3>C0 summary example (L0)</h3>
+          <p><strong>Community 3:</strong> Los Angeles Clippers and Houston Rockets Professional Basketball Community</p>
+          <p>Root-level summary that captures broad franchise-level themes, major team interactions, and cross-player movement signals.</p>
+          <p>→ 프랜차이즈 단위의 큰 주제, 주요 팀 간 상호작용, 그리고 선수 이동 신호를 넓은 범위에서 포착하는 루트 레벨 요약입니다.</p>
+        </div>
+        <div class="card">
+          <h3>C1 summary example (L1)</h3>
+          <p><strong>Community 24:</strong> Los Angeles Clippers and Houston Rockets Professional Basketball Community</p>
+          <p>Mid-level summary that narrows into a specific subgraph and provides finer team-to-team and player-to-team narrative links.</p>
+          <p>→ 특정 서브그래프로 범위를 좁혀 팀-팀, 선수-팀 간 서사를 더 세밀하게 연결해 주는 중간 레벨 요약입니다.</p>
+        </div>
+        <div class="card">
+          <h3>C2 summary example (L2)</h3>
+          <p><strong>Community 53:</strong> Houston Rockets Basketball Community</p>
+          <p>Fine-grained summary emphasizing a localized topic cluster with denser entity links and more specific event/person evidence.</p>
+          <p>→ 엔티티 연결 밀도가 더 높고 사건/인물 근거가 더 구체적인 국소 주제 클러스터를 강조하는 세밀 레벨 요약입니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>3.1.6 Query Synthesis</h3>
+      <ul>
+        <li>Question set size: <strong>2</strong> (q000, q001).</li>
+        <li>Answer conditions: <strong>C0, C2, TS, SS</strong>.</li>
+      </ul>
+      <div class="card">
+        <h3>Final answer synthesis example (q000)</h3>
+        <p><strong>Question:</strong> Based on the collective game data, what are the overarching competitive narratives and team-level trends that define the current landscape of the NBA across these specific franchises?</p>
+        <p>→ 질문: 전체 경기 데이터를 바탕으로, 이 특정 프랜차이즈들 전반에서 현재 NBA의 흐름을 규정하는 상위 경쟁 서사와 팀 단위 트렌드는 무엇인가?</p>
+        <table>
+          <thead><tr><th>Condition</th><th>Answer opening (actual run excerpt)</th></tr></thead>
+          <tbody>
+            <tr><td>C0</td><td>"The current NBA landscape is defined by a complex interplay of individual brilliance, significant physical health challenges, and high levels of competitive volatility."<br>→ 현재 NBA 판도는 개인의 뛰어난 기량, 중대한 건강/부상 이슈, 그리고 높은 수준의 경쟁 변동성이 복합적으로 얽혀 형성된다.</td></tr>
+            <tr><td>C2</td><td>"The current landscape of the NBA is defined by significant volatility, shifting momentum, and the profound impact of player availability on team performance."<br>→ 현재 NBA의 흐름은 큰 변동성, 계속 바뀌는 경기 모멘텀, 그리고 선수 가용성이 팀 경기력에 미치는 깊은 영향으로 규정된다.</td></tr>
+            <tr><td>TS</td><td>"...the current NBA landscape is defined by three overarching narratives: elite dominance, injury-driven instability, and consistency struggles."<br>→ 현재 NBA의 흐름은 크게 세 가지 상위 서사로 설명된다: 엘리트 팀의 지배, 부상 주도의 불안정성, 그리고 일관성 유지의 어려움.</td></tr>
+            <tr><td>SS</td><td>"...several distinct competitive narratives and team-level trends emerge across various NBA franchises, from contenders to injury-affected teams."<br>→ 우승권 팀부터 부상 이슈가 큰 팀까지, 여러 프랜차이즈 전반에서 서로 구별되는 경쟁 서사와 팀 단위 트렌드가 나타난다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        Real workflow chain example:
+        <code>00001_gsw-vs-bos-0022300872.txt</code> →
+        text unit (1066 tokens, 16 entities, 13 relationships) →
+        mapped into root/sub communities →
+        used during condition-specific answer synthesis.
+        <br>→ 실제 워크플로우 예시: <code>00001_gsw-vs-bos-0022300872.txt</code> → 텍스트 유닛(1066 토큰, 엔티티 16개, 관계 13개) → 루트/서브 커뮤니티로 매핑 → 조건별 최종 답변 합성에 사용.
+      </div>
+    </div>
+
+    <h3>3.2 Global Sensemaking Question Generation</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>q000</td><td>Based on the collective game data, what are the overarching competitive narratives and team-level trends that define the current landscape of the NBA across these specific franchises?<br>→ 전체 경기 데이터를 기준으로 볼 때, 해당 프랜차이즈 전반에서 현재 NBA 판도를 규정하는 상위 경쟁 서사와 팀 단위 트렌드는 무엇인가?</td></tr>
+        <tr><td>q001</td><td>Based on the collective game data, which specific teams and player groupings emerge as the primary drivers of major narrative shifts, and how do their recurring performance patterns define the overall competitive landscape of this dataset?<br>→ 전체 경기 데이터를 기준으로, 어떤 특정 팀과 선수 집단이 주요 서사 전환의 핵심 동인으로 나타나며, 이들의 반복적 퍼포먼스 패턴은 이 데이터셋의 전반적 경쟁 구도를 어떻게 형성하는가?</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 Criteria for Evaluating Global Sensemaking</h3>
+    <table>
+      <thead><tr><th>Criterion</th><th>Operational meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Comprehensiveness</td><td>How much relevant scope/evidence is covered.<br>→ 관련 범위와 근거를 얼마나 폭넓게 포괄했는가.</td></tr>
+        <tr><td>Diversity</td><td>How many distinct aspects or perspectives are captured.<br>→ 서로 다른 관점과 측면을 얼마나 다양하게 담았는가.</td></tr>
+        <tr><td>Directness</td><td>How directly the answer addresses the prompt intent.<br>→ 답변이 질문 의도를 얼마나 직접적으로 충족하는가.</td></tr>
+        <tr><td>Empowerment</td><td>How useful the answer is for follow-up reasoning or decisions.<br>→ 후속 추론이나 의사결정에 얼마나 실질적으로 도움이 되는가.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>4. Analysis</h2>
+
+    <h3>4.1 Experimental Setup</h3>
+    <div class="grid2">
+      <div class="card">
+        <h3>4.1.1 Dataset</h3>
+        <ul>
+          <li>Corpus mode: output-only 50K subset.</li>
+          <li>Indexed docs: 79.</li>
+          <li>Text units: 80.</li>
+          <li>Characters in documents (sum): 285,883.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4.1.2 Conditions</h3>
+        <ul>
+          <li>C0: root-level global summaries.</li>
+          <li>C2: fine-grained community path (logical target condition in this run).</li>
+          <li>TS: source-text map-reduce baseline.</li>
+          <li>SS: simple/basic baseline.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.1.3 Configuration</h3>
+      <table>
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Completion model</td><td>google/gemma-4-26b-a4b-it</td></tr>
+          <tr><td>Embedding model</td><td>intfloat/e5-base-v2</td></tr>
+          <tr><td>Chunking</td><td>size 1200 / overlap 100</td></tr>
+          <tr><td>Evaluation artifacts</td><td><code>workspace/evaluation/experiment_1_2/*</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 Experiment 1 Protocol (LLM-as-a-judge)</h3>
+    <ul>
+      <li>Pairwise comparisons across C0/C2/TS/SS outputs.<br>→ C0/C2/TS/SS 출력 결과를 쌍대 비교한다.</li>
+      <li>Criteria: comprehensiveness, diversity, directness, empowerment.<br>→ 평가지표는 포괄성, 다양성, 직접성, 유용성이다.</li>
+      <li>Repeated judgments aggregated by majority rule.<br>→ 반복 판정 결과는 다수결로 집계한다.</li>
+    </ul>
+
+    <h3>4.3 Experiment 2 Protocol (Claim-based)</h3>
+    <ul>
+      <li>Answers decomposed into atomic claims.<br>→ 답변을 원자 단위 주장(claim)으로 분해한다.</li>
+      <li>Comprehensiveness measured by claim count.<br>→ 포괄성은 claim 개수로 측정한다.</li>
+      <li>Diversity measured by claim-cluster diversity.<br>→ 다양성은 claim 클러스터 다양도로 측정한다.</li>
+      <li>Alignment computed against Experiment 1 pairwise outcomes.<br>→ 정합성은 Experiment 1의 쌍대 비교 결과와 대조해 계산한다.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>5. Results</h2>
+
+    <h3>5.1 Experiment 1 Results</h3>
+    <table>
+      <thead><tr><th>criterion</th><th>C0</th><th>C2</th><th>TS</th><th>SS</th></tr></thead>
+      <tbody>
+        <tr><td>comprehensiveness</td><td>66.67</td><td>100</td><td>16.67</td><td>16.67</td></tr>
+        <tr><td>diversity</td><td>66.67</td><td>83.33</td><td>33.33</td><td>16.67</td></tr>
+        <tr><td>directness</td><td>66.67</td><td>66.67</td><td>50</td><td>16.67</td></tr>
+        <tr><td>empowerment</td><td>50</td><td>66.67</td><td>50</td><td>33.33</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.2 Experiment 2 Results</h3>
+    <table>
+      <thead><tr><th>metric</th><th>C0</th><th>C2</th><th>TS</th><th>SS</th></tr></thead>
+      <tbody>
+        <tr><td>comprehensiveness (claim count)</td><td>47</td><td>58</td><td>16</td><td>23</td></tr>
+        <tr><td>diversity (claim-cluster)</td><td>26</td><td>28</td><td>12.5</td><td>18</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Judge/claim alignment rate:</strong> 79.17%</p>
+
+    <h3>5.3 Cross-Condition Comparison</h3>
+    <div class="grid2">
+      <div class="card">
+        <h3>10K vs 50K snapshot</h3>
+        <table>
+          <thead><tr><th>Axis</th><th>10K</th><th>50K</th></tr></thead>
+          <tbody>
+            <tr><td>Documents</td><td>1</td><td>79</td></tr>
+            <tr><td>Text units</td><td>9</td><td>80</td></tr>
+            <tr><td>Entities</td><td>56</td><td>607</td></tr>
+            <tr><td>Relationships</td><td>44</td><td>438</td></tr>
+            <tr><td>Communities</td><td>6</td><td>58</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Top communities by size</h3>
+        <div class="grid2">
+          <div>
+            <h3>C0 (Root) Top 10</h3>
+            <table>
+              <thead><tr><th>ID</th><th>Community</th><th>Size</th></tr></thead>
+              <tbody>
+                <tr><td>3</td><td>LA Clippers + Houston Rockets Professional Basketball Community</td><td>30</td></tr>
+                <tr><td>0</td><td>Indiana Pacers / Denver Nuggets / Cavaliers NBA Community</td><td>29</td></tr>
+                <tr><td>17</td><td>Utah Jazz and Philadelphia 76ers NBA Community</td><td>25</td></tr>
+                <tr><td>4</td><td>Lakers and Raptors NBA Community</td><td>25</td></tr>
+                <tr><td>12</td><td>Boston Celtics and NBA Professional Basketball Community</td><td>24</td></tr>
+                <tr><td>16</td><td>Phoenix Suns and Oklahoma City Thunder NBA Community</td><td>21</td></tr>
+                <tr><td>6</td><td>Charlotte Hornets and the Ball Family</td><td>19</td></tr>
+                <tr><td>13</td><td>Chicago Bulls Professional Basketball Community</td><td>18</td></tr>
+                <tr><td>7</td><td>Atlanta Hawks Professional Basketball Community</td><td>18</td></tr>
+                <tr><td>5</td><td>Brooklyn Nets Professional Basketball Community</td><td>18</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>C1 Top 10</h3>
+            <table>
+              <thead><tr><th>ID</th><th>Community</th><th>Size</th></tr></thead>
+              <tbody>
+                <tr><td>32</td><td>Charlotte Hornets Professional Basketball Community</td><td>16</td></tr>
+                <tr><td>18</td><td>Indiana Pacers Professional Basketball Community</td><td>15</td></tr>
+                <tr><td>24</td><td>LA Clippers and Houston Rockets Professional Basketball Community</td><td>15</td></tr>
+                <tr><td>25</td><td>Los Angeles Clippers Professional Basketball Community</td><td>15</td></tr>
+                <tr><td>41</td><td>Boston Celtics Professional Basketball Community</td><td>14</td></tr>
+                <tr><td>29</td><td>Brooklyn Nets Professional Basketball Community</td><td>14</td></tr>
+                <tr><td>47</td><td>Phoenix Suns Professional Basketball Community</td><td>12</td></tr>
+                <tr><td>27</td><td>Toronto Raptors Professional Basketball Community</td><td>12</td></tr>
+                <tr><td>44</td><td>Portland Trail Blazers Organization and Personnel</td><td>12</td></tr>
+                <tr><td>35</td><td>Atlanta Hawks Professional Basketball Community</td><td>12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>C2 Top 10</h3>
+            <table>
+              <thead><tr><th>ID</th><th>Community</th><th>Size</th></tr></thead>
+              <tbody>
+                <tr><td>53</td><td>Houston Rockets Basketball Community</td><td>9</td></tr>
+                <tr><td>54</td><td>Los Angeles Lakers Community</td><td>7</td></tr>
+                <tr><td>56</td><td>Washington Wizards Professional Basketball Community</td><td>7</td></tr>
+                <tr><td>52</td><td>Los Angeles Clippers Professional Basketball Community</td><td>6</td></tr>
+                <tr><td>55</td><td>LeBron James and the Los Angeles Lakers</td><td>3</td></tr>
+                <tr><td>57</td><td>Russell Westbrook and Washington Bullets Legacy</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>C3 Top 10</h3>
+            <table>
+              <thead><tr><th>Status</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Detected rows</td><td>0</td></tr>
+                <tr><td>Note</td><td>No level-3 communities were produced in this run.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>How to Read C0 vs C1 vs C2 (with concrete examples)</h3>
+      <table>
+        <thead><tr><th>Level</th><th>Core criterion</th><th>Example from this run</th><th>Actual values (this run)</th></tr></thead>
+        <tbody>
+          <tr><td>C0</td><td>Root partition (broadest scope), <code>parent=-1</code></td><td><strong>Community 4</strong>, size 25: Lakers + Raptors umbrella group.</td><td><code>level=0</code>, <code>community=4</code>, <code>parent=-1</code>, <code>size=25</code><br><strong>Entity sample:</strong> TORONTO RAPTORS, LOS ANGELES LAKERS, LEBRON JAMES, PASCAL SIAKAM, RJ BARRETT<br><strong>Relation sample:</strong> PASCAL SIAKAM → TORONTO RAPTORS (w=27), LEBRON JAMES → LOS ANGELES LAKERS (w=19)</td></tr>
+          <tr><td>C1</td><td>Child partition of a specific C0 root, narrower membership</td><td><strong>Community 26</strong>, size 10, <code>parent=4</code>: Lakers organizational sub-community.</td><td><code>level=1</code>, <code>community=26</code>, <code>parent=4</code>, <code>size=10</code><br><strong>Entity sample:</strong> LOS ANGELES LAKERS, LEBRON JAMES, ANTHONY DAVIS, DARVIN HAM, KENDRICK NUNN<br><strong>Relation sample:</strong> LEBRON JAMES → LOS ANGELES LAKERS (w=19), ANTHONY DAVIS → LOS ANGELES LAKERS (w=19)</td></tr>
+          <tr><td>C2</td><td>Further split of a specific C1 community, most fine-grained available</td><td><strong>Community 55</strong>, size 3, <code>parent=26</code>: LeBron-focused local cluster.</td><td><code>level=2</code>, <code>community=55</code>, <code>parent=26</code>, <code>size=3</code><br><strong>Entity sample:</strong> LEBRON JAMES, LAKERS, DETROIT<br><strong>Relation sample:</strong> LEBRON JAMES → LAKERS (w=10), LAKERS → DETROIT (w=1)</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Interpretation rule: differences are defined by membership, parent-child linkage, and scope. In this chain, entity overlap drops as hierarchy deepens (Jaccard: C0-4 vs C1-26 = 0.40, C1-26 vs C2-55 = 0.30, C0-4 vs C2-55 = 0.12).</p>
+    </div>
+
+    <h3>Community Visuals (C0 to C3 assets)</h3>
+    <div class="viz" style="display:grid;grid-template-columns:1fr;gap:14px;">
+      <figure class="card">
+        <img src="./assets/c0_root_replot_v011.png" alt="C0 root communities" />
+        <figcaption>(a) C0 root communities</figcaption>
+      </figure>
+
+      <figure class="card">
+        <img src="./assets/c1_sub_replot_v011.png" alt="C1 sub communities" />
+        <figcaption>(b) C1 sub-communities (colored by C1 partition, labels on plot)</figcaption>
+      </figure>
+
+      <figure class="card">
+        <img src="./assets/c2_sub_replot_v011.png" alt="C2 sub communities" />
+        <figcaption>(c) C2 sub-communities (colored by C2 partition, labels on plot)</figcaption>
+      </figure>
+
+      <figure class="card">
+        <img src="./assets/c3_sub_replot_v011.png" alt="C3 sub communities" />
+        <figcaption>(d) C3 sub-communities (not available in current run)</figcaption>
+      </figure>
+    </div>
+
+    <h3>Representative answer samples (original text, shortened)</h3>
+    <div class="grid4">
+      <div class="card"><h3>q000 / C0</h3><pre># NBA Competitive Landscape and Team Trends The current NBA landscape is defined by a complex interplay of individual brilliance, significant physical health challenges, and high levels of competitive volatility ...</pre></div>
+      <div class="card"><h3>q000 / C2</h3><pre># Analysis of NBA Competitive Narratives and Performance Trends The current landscape of the NBA is defined by significant volatility, shifting momentum, and the profound impact of player availability on team performance ...</pre></div>
+      <div class="card"><h3>q001 / TS</h3><pre>Based on the provided analyst notes, the following teams and player groupings drive specific narrative shifts and define the competitive landscape ...</pre></div>
+      <div class="card"><h3>q001 / SS</h3><pre>Based on the provided game data, several teams and player groupings emerge as central figures that drive significant narrative shifts ...</pre></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>6. Discussion</h2>
+    <h3>6.1 Why these outcomes appeared</h3>
+    <ul>
+      <li><strong>C2 강점:</strong> 국소 근거 밀도가 높아, 세부적 센스메이킹 질문에서 포괄성과 다양성이 향상된다.</li>
+      <li><strong>C0 강점:</strong> 상위 수준 서사 질문에서 전역적 일관성과 스토리라인 연속성이 더 강하다.</li>
+      <li><strong>TS/SS 격차:</strong> 베이스라인 검색 경로는 그래프 구조 기반 근거 연결이 약해 claim 밀도가 낮아진다.</li>
+    </ul>
+
+    <h3>6.2 Limitations of current evaluation approach</h3>
+    <ul>
+      <li>이번 실행에서는 벤치마크 질문을 2개만 사용해 분산이 여전히 무시하기 어렵다.</li>
+      <li>현재 실행 결과에서는 parquet 출력에 level-3 community가 생성되지 않아 리프 깊이 분석이 제한된다.</li>
+      <li>output-only 코퍼스는 추출 밀도를 높이지만 metadata/input 필드의 맥락적 뉘앙스를 축소할 수 있다.</li>
+    </ul>
+
+    <h3>6.3 Future work</h3>
+    <ul>
+      <li>혼합 코퍼스 소거실험을 추가한다: <code>metadata + output</code> 대 output-only.</li>
+      <li>질문 수를 늘리고 judge runs를 3~5로 유지해 안정성을 높인다.</li>
+      <li>더 깊은 레벨의 강건성을 위해 edge-confidence 필터링과 degree 정규화 랭킹을 적용한다.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>7. Conclusion</h2>
+    <p>프레임워크 정렬 구조를 적용한 본 구현은, 그래프 조건부 커뮤니티 추론이 단순 베이스라인 대비 전역 센스메이킹 품질을 향상시킴을 보여준다. 특히 포괄성과 다양성 지표에서 개선 폭이 크다. 실무적으로는 상위 서사 질문은 루트 레벨 합성 경로로 처리하고, 근거 밀도가 중요한 후속 분석은 세밀한 커뮤니티 경로를 활용하는 것이 효과적이다. 다음 단계는 벤치마크 질문 세트를 확장하고, 코퍼스 구성 및 계층 깊이 설정에 대한 통제된 소거실험을 수행하는 것이다.</p>
+  </section>
+</main>
+</body>
+</html>

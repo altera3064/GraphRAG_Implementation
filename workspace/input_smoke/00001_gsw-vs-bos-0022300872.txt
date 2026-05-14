@@ -1,0 +1,283 @@
+Game ID: gsw-vs-bos-0022300872
+Split: train
+Home Team: Boston Celtics
+Away Team: Golden State Warriors
+Time: 2024-03-03T15:30:00Z
+Home Players: Jaden Springer,Jrue Holiday,Derrick White,Jayson Tatum,Payton Pritchard,Svi Mykhailiuk,Jaylen Brown,Al Horford,Sam Hauser,Luke Kornet,Oshae Brissett,Xavier Tillman
+Away Players: Klay Thompson,Kevon Looney,Gui Santos,Stephen Curry,Gary Payton II,Draymond Green,Trayce Jackson-Davis,Jonathan Kuminga,Dario Saric,Moses Moody,Jerome Robinson,Chris Paul,Lester Quinones
+
+[PLAY BY PLAY]
+Period: 1, Clock: 12:00.00, Score: 0:0, Event: Start of 1st Period (3:41 PM EST)
+Period: 1, Clock: 12:00.00, Score: 0:0, Event: Jump Ball Horford vs. Green: Tip to Holiday
+Period: 1, Clock: 11:53.00, Score: 3:0, Event: Brown 26' 3PT Jump Shot (3 PTS) (Holiday 1 AST)
+Period: 1, Clock: 11:40.00, Score: 3:0, Event: MISS Curry 30' 3PT Pullup Jump Shot
+Period: 1, Clock: 11:39.00, Score: 3:0, Event: Horford REBOUND (Off:0 Def:1)
+Period: 1, Clock: 11:30.00, Score: 5:0, Event: Brown 12' Turnaround Jump Shot (5 PTS) (Tatum 1 AST)
+Period: 1, Clock: 11:15.00, Score: 5:2, Event: Kuminga 3' Driving Layup (2 PTS) (Green 1 AST)
+Period: 1, Clock: 10:55.00, Score: 5:2, Event: MISS Holiday 5' Driving Layup
+Period: 1, Clock: 10:54.00, Score: 5:2, Event: Green REBOUND (Off:0 Def:1)
+Period: 1, Clock: 10:47.00, Score: 5:5, Event: Thompson 24' 3PT Turnaround Jump Shot (3 PTS) (Kuminga 1 AST)
+Period: 1, Clock: 10:35.00, Score: 8:5, Event: White 24' 3PT Jump Shot (3 PTS) (Horford 1 AST)
+Period: 1, Clock: 10:23.00, Score: 8:5, Event: MISS Moody 28' 3PT Jump Shot
+Period: 1, Clock: 10:22.00, Score: 8:5, Event: Tatum REBOUND (Off:0 Def:1)
+Period: 1, Clock: 10:13.00, Score: 8:5, Event: MISS Brown 24' 3PT Jump Shot
+Period: 1, Clock: 10:11.00, Score: 8:5, Event: Thompson REBOUND (Off:0 Def:1)
+Period: 1, Clock: 09:59.00, Score: 8:8, Event: Moody 27' 3PT Jump Shot (3 PTS) (Thompson 1 AST)
+Period: 1, Clock: 09:47.00, Score: 8:8, Event: MISS Brown 27' 3PT Jump Shot
+Period: 1, Clock: 09:45.00, Score: 8:8, Event: Moody REBOUND (Off:0 Def:1)
+Period: 1, Clock: 09:38.00, Score: 8:10, Event: Moody 2' Running Dunk (5 PTS) (Curry 1 AST)
+Period: 1, Clock: 09:26.00, Score: 11:10, Event: Holiday 25' 3PT Jump Shot (3 PTS) (White 1 AST)
+Period: 1, Clock: 09:15.00, Score: 11:12, Event: Green 2' Driving Layup (2 PTS) (Curry 2 AST)
+Period: 1, Clock: 09:04.00, Score: 14:12, Event: Brown 26' 3PT Step Back Jump Shot (8 PTS) (White 2 AST)
+Period: 1, Clock: 08:55.00, Score: 14:12, Event: Horford S.FOUL (P1.T1) (J.Williams)
+Period: 1, Clock: 08:55.00, Score: 14:13, Event: Kuminga Free Throw 1 of 2 (3 PTS)
+Period: 1, Clock: 08:55.00, Score: 14:14, Event: Kuminga Free Throw 2 of 2 (4 PTS)
+Period: 1, Clock: 08:44.00, Score: 17:14, Event: White 27' 3PT Jump Shot (6 PTS) (Horford 2 AST)
+Period: 1, Clock: 08:22.00, Score: 17:16, Event: Moody 2' Layup (7 PTS)
+Period: 1, Clock: 08:01.00, Score: 17:16, Event: MISS Brown 25' 3PT Jump Shot
+Period: 1, Clock: 08:00.00, Score: 17:16, Event: Green REBOUND (Off:0 Def:2)
+Period: 1, Clock: 07:54.00, Score: 17:16, Event: MISS Thompson 26' 3PT Running Pull-Up Jump Shot
+Period: 1, Clock: 07:53.00, Score: 17:16, Event: Brown REBOUND (Off:0 Def:1)
+Period: 1, Clock: 07:48.00, Score: 19:16, Event: White 3' Running Layup (8 PTS) (Brown 1 AST)
+Period: 1, Clock: 07:35.00, Score: 19:16, Event: MISS Curry 17' Pullup Jump Shot
+Period: 1, Clock: 07:34.00, Score: 19:16, Event: Horford REBOUND (Off:0 Def:2)
+Period: 1, Clock: 07:22.00, Score: 19:16, Event: Moody S.FOUL (P1.T1) (J.Williams)
+Period: 1, Clock: 07:22.00, Score: 20:16, Event: Brown Free Throw 1 of 2 (9 PTS)
+Period: 1, Clock: 07:22.00, Score: 21:16, Event: Brown Free Throw 2 of 2 (10 PTS)
+Period: 1, Clock: 07:12.00, Score: 21:16, Event: SUB: Payton II FOR Kuminga
+Period: 1, Clock: 07:12.00, Score: 21:16, Event: SUB: Quinones FOR Thompson
+Period: 1, Clock: 07:07.00, Score: 21:16, Event: MISS Curry 28' 3PT Jump Shot
+Period: 1, Clock: 07:06.00, Score: 21:16, Event: CELTICS Rebound
+Period: 1, Clock: 06:50.00, Score: 21:16, Event: MISS Tatum 16' Pullup Jump Shot
+Period: 1, Clock: 06:46.00, Score: 21:16, Event: Green REBOUND (Off:0 Def:3)
+Period: 1, Clock: 06:32.00, Score: 21:19, Event: Quinones 3PT Jump Shot (3 PTS) (Curry 3 AST)
+Period: 1, Clock: 06:21.00, Score: 21:19, Event: MISS Brown 17' Pullup Jump Shot
+Period: 1, Clock: 06:20.00, Score: 21:19, Event: Green REBOUND (Off:0 Def:4)
+Period: 1, Clock: 06:11.00, Score: 21:19, Event: MISS Curry 3PT Jump Shot
+Period: 1, Clock: 06:10.00, Score: 21:19, Event: Moody REBOUND (Off:1 Def:1)
+Period: 1, Clock: 06:09.00, Score: 21:19, Event: MISS Moody 2' Putback Layup
+Period: 1, Clock: 06:09.00, Score: 21:19, Event: Holiday BLOCK (1 BLK)
+Period: 1, Clock: 06:08.00, Score: 21:19, Event: Warriors Rebound
+Period: 1, Clock: 06:08.00, Score: 21:19, Event: CELTICS Timeout: Regular (Full 1 Short 0)
+Period: 1, Clock: 06:08.00, Score: 21:19, Event: SUB: Hauser FOR Tatum
+Period: 1, Clock: 06:08.00, Score: 21:19, Event: SUB: Kornet FOR Holiday
+Period: 1, Clock: 06:05.00, Score: 21:21, Event: Curry 13' Driving Floating Bank Jump Shot (2 PTS) (Green 2 AST)
+Period: 1, Clock: 05:44.00, Score: 24:21, Event: Brown 24' 3PT Jump Shot (13 PTS) (Horford 3 AST)
+Period: 1, Clock: 05:34.00, Score: 24:21, Event: MISS Payton II 1' Cutting Layup Shot
+Period: 1, Clock: 05:33.00, Score: 24:21, Event: Hauser REBOUND (Off:0 Def:1)
+Period: 1, Clock: 05:29.00, Score: 27:21, Event: Brown 26' 3PT Running Pull-Up Jump Shot (16 PTS)
+Period: 1, Clock: 05:11.00, Score: 27:21, Event: MISS Curry 27' 3PT Jump Shot
+Period: 1, Clock: 05:10.00, Score: 27:21, Event: Kornet REBOUND (Off:0 Def:1)
+Period: 1, Clock: 05:04.00, Score: 30:21, Event: Brown 28' 3PT Running Pull-Up Jump Shot (19 PTS)
+Period: 1, Clock: 04:54.00, Score: 30:21, Event: Payton II OFF.Foul (P1) (N.Buchert)
+Period: 1, Clock: 04:54.00, Score: 30:21, Event: Payton II Offensive Foul Turnover (P1.T1)
+Period: 1, Clock: 04:54.00, Score: 30:21, Event: SUB: Paul FOR Moody
+Period: 1, Clock: 04:54.00, Score: 30:21, Event: SUB: Jackson-Davis FOR Green
+Period: 1, Clock: 04:41.00, Score: 30:21, Event: MISS Brown 11' Fadeaway Jumper
+Period: 1, Clock: 04:40.00, Score: 30:21, Event: Jackson-Davis REBOUND (Off:0 Def:1)
+Period: 1, Clock: 04:33.00, Score: 30:21, Event: White P.FOUL (P1.T2) (N.Buchert)
+Period: 1, Clock: 04:17.00, Score: 30:21, Event: MISS Quinones 5' Driving Layup
+Period: 1, Clock: 04:16.00, Score: 30:21, Event: White REBOUND (Off:0 Def:1)
+Period: 1, Clock: 04:11.00, Score: 33:21, Event: Hauser 27' 3PT Running Jump Shot (3 PTS) (White 3 AST)
+Period: 1, Clock: 03:48.00, Score: 33:21, Event: MISS Quinones 25' 3PT Jump Shot
+Period: 1, Clock: 03:46.00, Score: 33:21, Event: Hauser REBOUND (Off:0 Def:2)
+Period: 1, Clock: 03:35.00, Score: 35:21, Event: Kornet 2' Cutting Dunk Shot (2 PTS) (White 4 AST)
+Period: 1, Clock: 03:34.00, Score: 35:21, Event: Warriors Timeout: Regular (Reg.1 Short 0)
+Period: 1, Clock: 03:34.00, Score: 35:21, Event: SUB: Holiday FOR White
+Period: 1, Clock: 03:34.00, Score: 35:21, Event: SUB: Kuminga FOR Payton II
+Period: 1, Clock: 03:34.00, Score: 35:21, Event: SUB: Thompson FOR Curry
+Period: 1, Clock: 03:15.00, Score: 35:21, Event: CELTICS T.Foul (Def. 3 Sec Kornet ) (N.Buchert)
+Period: 1, Clock: 03:15.00, Score: 35:22, Event: Thompson Free Throw Technical (4 PTS)
+Period: 1, Clock: 03:12.00, Score: 35:22, Event: Thompson Out of Bounds - Bad Pass Turnover Turnover (P1.T2)
+Period: 1, Clock: 03:03.00, Score: 35:22, Event: MISS Kornet 2' Cutting Layup Shot
+Period: 1, Clock: 03:03.00, Score: 35:22, Event: Jackson-Davis BLOCK (1 BLK)
+Period: 1, Clock: 03:02.00, Score: 35:22, Event: Brown REBOUND (Off:1 Def:1)
+Period: 1, Clock: 02:57.00, Score: 35:22, Event: MISS Brown 26' 3PT Pullup Jump Shot
+Period: 1, Clock: 02:56.00, Score: 35:22, Event: Jackson-Davis REBOUND (Off:0 Def:2)
+Period: 1, Clock: 02:39.00, Score: 35:22, Event: MISS Paul 18' Pullup Jump Shot
+Period: 1, Clock: 02:38.00, Score: 35:22, Event: Brown REBOUND (Off:1 Def:2)
+Period: 1, Clock: 02:36.00, Score: 35:22, Event: Quinones P.FOUL (P1.T2) (M.Myers)
+Period: 1, Clock: 02:36.00, Score: 35:22, Event: SUB: Tatum FOR Brown
+Period: 1, Clock: 02:36.00, Score: 35:22, Event: SUB: Pritchard FOR Horford
+Period: 1, Clock: 02:27.00, Score: 35:22, Event: Jackson-Davis P.FOUL (P1.T3) (N.Buchert)
+Period: 1, Clock: 02:21.00, Score: 35:22, Event: MISS Hauser 26' 3PT Jump Shot
+Period: 1, Clock: 02:20.00, Score: 35:22, Event: Kornet REBOUND (Off:1 Def:1)
+Period: 1, Clock: 02:18.00, Score: 35:22, Event: Thompson P.FOUL (P1.T4) (J.Williams)
+Period: 1, Clock: 02:07.00, Score: 37:22, Event: Tatum 4' Driving Floating Jump Shot (2 PTS)
+Period: 1, Clock: 01:49.00, Score: 37:22, Event: Paul Bad Pass Turnover (P1.T3)
+Period: 1, Clock: 01:49.00, Score: 37:22, Event: Pritchard STEAL (1 STL)
+Period: 1, Clock: 01:45.00, Score: 37:22, Event: MISS Holiday 26' 3PT Running Pull-Up Jump Shot
+Period: 1, Clock: 01:44.00, Score: 37:22, Event: Quinones REBOUND (Off:0 Def:1)
+Period: 1, Clock: 01:43.00, Score: 37:22, Event: Pritchard P.FOUL (P1.T3) (M.Myers)
+Period: 1, Clock: 01:30.00, Score: 37:22, Event: MISS Kuminga 27' 3PT Jump Shot
+Period: 1, Clock: 01:27.00, Score: 37:22, Event: Pritchard REBOUND (Off:0 Def:1)
+Period: 1, Clock: 01:09.00, Score: 37:22, Event: MISS Tatum 10' Turnaround Fadeaway Shot
+Period: 1, Clock: 01:08.00, Score: 37:22, Event: Quinones REBOUND (Off:0 Def:2)
+Period: 1, Clock: 01:01.00, Score: 37:22, Event: MISS Kuminga 6' Driving Floating Jump Shot
+Period: 1, Clock: 01:00.00, Score: 37:22, Event: Hauser REBOUND (Off:0 Def:3)
+Period: 1, Clock: 00:55.10, Score: 39:22, Event: Pritchard 3' Running Layup (2 PTS)
+Period: 1, Clock: 00:40.50, Score: 39:22, Event: MISS Jackson-Davis 5' Cutting Layup Shot
+Period: 1, Clock: 00:40.50, Score: 39:22, Event: Kornet BLOCK (1 BLK)
+Period: 1, Clock: 00:39.70, Score: 39:22, Event: Holiday REBOUND (Off:0 Def:1)
+Period: 1, Clock: 00:35.70, Score: 42:22, Event: Pritchard 25' 3PT Running Pull-Up Jump Shot (5 PTS) (Holiday 2 AST)
+Period: 1, Clock: 00:11.90, Score: 42:22, Event: MISS Paul 18' Pullup Jump Shot
+Period: 1, Clock: 00:11.90, Score: 42:22, Event: Tatum BLOCK (1 BLK)
+Period: 1, Clock: 00:10.50, Score: 42:22, Event: Kornet REBOUND (Off:1 Def:2)
+Period: 1, Clock: 00:01.80, Score: 44:22, Event: Holiday 5' Cutting Layup Shot (5 PTS) (Tatum 2 AST)
+Period: 1, Clock: 00:00.00, Score: 44:22, Event: End of 1st Period (4:08 PM EST)
+Period: 2, Clock: 12:00.00, Score: 44:22, Event: Start of 2nd Period (4:11 PM EST)
+Period: 2, Clock: 11:38.00, Score: 44:24, Event: Thompson 2' Cutting Layup Shot (6 PTS) (Looney 1 AST)
+Period: 2, Clock: 11:20.00, Score: 44:24, Event: MISS Tatum 13' Step Back Jump Shot
+Period: 2, Clock: 11:19.00, Score: 44:24, Event: Moody REBOUND (Off:1 Def:2)
+Period: 2, Clock: 11:03.00, Score: 44:24, Event: Holiday P.FOUL (P1.T1) (J.Williams)
+Period: 2, Clock: 10:56.00, Score: 44:24, Event: MISS Looney 2' Cutting Layup Shot
+Period: 2, Clock: 10:56.00, Score: 44:24, Event: Hauser BLOCK (1 BLK)
+Period: 2, Clock: 10:55.00, Score: 44:24, Event: Pritchard REBOUND (Off:0 Def:2)
+Period: 2, Clock: 10:48.00, Score: 47:24, Event: Hauser 27' 3PT Running Jump Shot (6 PTS) (Pritchard 1 AST)
+Period: 2, Clock: 10:32.00, Score: 47:24, Event: MISS Thompson 28' 3PT Jump Shot
+Period: 2, Clock: 10:31.00, Score: 47:24, Event: Pritchard REBOUND (Off:0 Def:3)
+Period: 2, Clock: 10:17.00, Score: 47:24, Event: MISS Tillman 6' Turnaround Hook Shot
+Period: 2, Clock: 10:16.00, Score: 47:24, Event: Thompson REBOUND (Off:0 Def:2)
+Period: 2, Clock: 10:01.00, Score: 47:24, Event: MISS Kuminga 4' Turnaround Fadeaway Shot
+Period: 2, Clock: 10:00.00, Score: 47:24, Event: Pritchard REBOUND (Off:0 Def:4)
+Period: 2, Clock: 09:53.00, Score: 49:24, Event: Pritchard 1' Running Layup (7 PTS)
+Period: 2, Clock: 09:53.00, Score: 49:24, Event: Warriors Timeout: Regular (Reg.2 Short 0)
+Period: 2, Clock: 09:53.00, Score: 49:24, Event: SUB: Quinones FOR Thompson
+Period: 2, Clock: 09:27.00, Score: 49:24, Event: MISS Kuminga 16' Fadeaway Jumper
+Period: 2, Clock: 09:26.00, Score: 49:24, Event: Holiday REBOUND (Off:0 Def:2)
+Period: 2, Clock: 09:17.00, Score: 51:24, Event: Tatum 3' Driving Layup (4 PTS)
+Period: 2, Clock: 08:59.00, Score: 51:24, Event: MISS Paul 3PT Jump Shot
+Period: 2, Clock: 08:58.00, Score: 51:24, Event: Tillman REBOUND (Off:0 Def:1)
+Period: 2, Clock: 08:51.00, Score: 51:24, Event: MISS Holiday 26' 3PT Running Pull-Up Jump Shot
+Period: 2, Clock: 08:50.00, Score: 51:24, Event: Looney REBOUND (Off:0 Def:1)
+Period: 2, Clock: 08:27.00, Score: 51:24, Event: Looney 3 Second Violation Turnover (P1.T4)
+Period: 2, Clock: 08:15.00, Score: 51:24, Event: Kuminga S.FOUL (P1.T1) (M.Myers)
+Period: 2, Clock: 08:15.00, Score: 52:24, Event: Tatum Free Throw 1 of 2 (5 PTS)
+Period: 2, Clock: 08:15.00, Score: 52:24, Event: SUB: Brown FOR Hauser
+Period: 2, Clock: 08:15.00, Score: 52:24, Event: SUB: Curry FOR Paul
+Period: 2, Clock: 08:15.00, Score: 53:24, Event: Tatum Free Throw 2 of 2 (6 PTS)
+Period: 2, Clock: 07:54.00, Score: 53:26, Event: Kuminga 11' Turnaround Jump Shot (6 PTS)
+Period: 2, Clock: 07:31.00, Score: 55:26, Event: Tatum 2' Driving Layup (8 PTS) (Holiday 3 AST)
+Period: 2, Clock: 07:20.00, Score: 55:26, Event: Moody Out of Bounds - Bad Pass Turnover Turnover (P1.T5)
+Period: 2, Clock: 07:15.00, Score: 55:26, Event: MISS Brown 4' Driving Layup
+Period: 2, Clock: 07:14.00, Score: 55:26, Event: Curry REBOUND (Off:0 Def:1)
+Period: 2, Clock: 07:03.00, Score: 55:28, Event: Moody 2' Driving Layup (9 PTS) (Kuminga 2 AST)
+Period: 2, Clock: 06:40.00, Score: 57:28, Event: Tatum 2' Driving Layup (10 PTS)
+Period: 2, Clock: 06:31.00, Score: 57:28, Event: Tatum P.FOUL (P1.T2) (M.Myers)
+Period: 2, Clock: 06:31.00, Score: 57:28, Event: SUB: White FOR Pritchard
+Period: 2, Clock: 06:31.00, Score: 57:28, Event: SUB: Horford FOR Tillman
+Period: 2, Clock: 06:31.00, Score: 57:28, Event: SUB: Payton II FOR Moody
+Period: 2, Clock: 06:31.00, Score: 57:28, Event: SUB: Green FOR Looney
+Period: 2, Clock: 06:21.00, Score: 57:28, Event: MISS Curry 26' 3PT Pullup Jump Shot
+Period: 2, Clock: 06:20.00, Score: 57:28, Event: Horford REBOUND (Off:0 Def:3)
+Period: 2, Clock: 06:04.00, Score: 60:28, Event: Tatum 27' 3PT Jump Shot (13 PTS) (White 5 AST)
+Period: 2, Clock: 05:50.00, Score: 60:28, Event: Curry Bad Pass Turnover (P1.T6)
+Period: 2, Clock: 05:50.00, Score: 60:28, Event: Tatum STEAL (1 STL)
+Period: 2, Clock: 05:39.00, Score: 60:28, Event: MISS Horford 8' Turnaround Hook Shot
+Period: 2, Clock: 05:37.00, Score: 60:28, Event: Kuminga REBOUND (Off:0 Def:1)
+Period: 2, Clock: 05:28.00, Score: 60:28, Event: MISS Kuminga 9' Floating Jump Shot
+Period: 2, Clock: 05:27.00, Score: 60:28, Event: Horford REBOUND (Off:0 Def:4)
+Period: 2, Clock: 05:26.00, Score: 60:28, Event: CELTICS Timeout: Regular (Full 2 Short 0)
+Period: 2, Clock: 05:26.00, Score: 60:28, Event: SUB: Thompson FOR Kuminga
+Period: 2, Clock: 05:26.00, Score: 60:28, Event: SUB: Saric FOR Quinones
+Period: 2, Clock: 05:14.00, Score: 62:28, Event: Brown 4' Driving Layup (21 PTS) (Tatum 3 AST)
+Period: 2, Clock: 05:06.00, Score: 62:30, Event: Green 9' Driving Floating Jump Shot (4 PTS)
+Period: 2, Clock: 04:47.00, Score: 64:30, Event: Brown 10' Turnaround Fadeaway (23 PTS) (White 6 AST)
+Period: 2, Clock: 04:36.00, Score: 64:30, Event: Brown P.FOUL (P1.T3) (J.Williams)
+Period: 2, Clock: 04:24.00, Score: 64:32, Event: Curry 2' Driving Finger Roll Layup (4 PTS)
+Period: 2, Clock: 04:10.00, Score: 64:32, Event: Green P.FOUL (P1.T2) (M.Myers)
+Period: 2, Clock: 04:04.00, Score: 64:32, Event: Brown Lost Ball Turnover (P1.T1)
+Period: 2, Clock: 04:04.00, Score: 64:32, Event: Payton II STEAL (1 STL)
+Period: 2, Clock: 04:03.00, Score: 64:32, Event: Payton II Bad Pass Turnover (P2.T7)
+Period: 2, Clock: 04:03.00, Score: 64:32, Event: Brown STEAL (1 STL)
+Period: 2, Clock: 04:01.00, Score: 64:32, Event: MISS Holiday 4' Cutting Layup Shot
+Period: 2, Clock: 04:00.00, Score: 64:32, Event: Holiday REBOUND (Off:1 Def:2)
+Period: 2, Clock: 04:00.00, Score: 66:32, Event: Holiday 3' Tip Layup Shot (7 PTS)
+Period: 2, Clock: 03:47.00, Score: 66:32, Event: MISS Curry 8' Fadeaway Bank Shot
+Period: 2, Clock: 03:46.00, Score: 66:32, Event: Tatum REBOUND (Off:0 Def:2)
+Period: 2, Clock: 03:34.00, Score: 68:32, Event: Horford 3' Driving Layup (2 PTS) (Tatum 4 AST)
+Period: 2, Clock: 03:26.00, Score: 68:32, Event: Curry Backcourt Turnover (P2.T8)
+Period: 2, Clock: 03:26.00, Score: 68:32, Event: Warriors Timeout: Regular (Reg.3 Short 0)
+Period: 2, Clock: 03:26.00, Score: 68:32, Event: SUB: Paul FOR Thompson
+Period: 2, Clock: 03:08.00, Score: 71:32, Event: Tatum 27' 3PT Pullup Jump Shot (16 PTS)
+Period: 2, Clock: 02:53.00, Score: 71:32, Event: Holiday S.FOUL (P2.T4) (M.Myers)
+Period: 2, Clock: 02:53.00, Score: 71:33, Event: Green Free Throw 1 of 2 (5 PTS)
+Period: 2, Clock: 02:53.00, Score: 71:34, Event: Green Free Throw 2 of 2 (6 PTS)
+Period: 2, Clock: 02:39.00, Score: 74:34, Event: Tatum 27' 3PT Step Back Jump Shot (19 PTS)
+Period: 2, Clock: 02:29.00, Score: 74:34, Event: MISS Curry 31' 3PT Jump Shot
+Period: 2, Clock: 02:28.00, Score: 74:34, Event: Holiday REBOUND (Off:1 Def:3)
+Period: 2, Clock: 02:19.00, Score: 76:34, Event: Brown 2' Layup (25 PTS) (Horford 4 AST)
+Period: 2, Clock: 01:58.00, Score: 76:34, Event: MISS Curry 26' 3PT Jump Shot
+Period: 2, Clock: 01:57.00, Score: 76:34, Event: Holiday REBOUND (Off:1 Def:4)
+Period: 2, Clock: 01:39.00, Score: 79:34, Event: White 28' 3PT Jump Shot (11 PTS) (Tatum 5 AST)
+Period: 2, Clock: 01:15.00, Score: 79:34, Event: MISS Curry 26' 3PT Pullup Jump Shot
+Period: 2, Clock: 01:14.00, Score: 79:34, Event: Payton II REBOUND (Off:1 Def:0)
+Period: 2, Clock: 01:13.00, Score: 79:36, Event: Payton II 3' Putback Layup (2 PTS)
+Period: 2, Clock: 01:13.00, Score: 79:36, Event: Brown S.FOUL (P2.PN) (N.Buchert)
+Period: 2, Clock: 01:13.00, Score: 79:36, Event: MISS Payton II Free Throw 1 of 1
+Period: 2, Clock: 01:13.00, Score: 79:36, Event: Tatum REBOUND (Off:0 Def:3)
+Period: 2, Clock: 00:56.30, Score: 79:36, Event: MISS Horford 26' 3PT Jump Shot
+Period: 2, Clock: 00:54.80, Score: 79:36, Event: Paul REBOUND (Off:0 Def:1)
+Period: 2, Clock: 00:50.10, Score: 79:38, Event: Payton II Running Alley Oop Layup Shot (4 PTS) (Paul 1 AST)
+Period: 2, Clock: 00:36.30, Score: 79:38, Event: Green S.FOUL (P2.T3) (J.Williams)
+Period: 2, Clock: 00:36.30, Score: 80:38, Event: Tatum Free Throw 1 of 3 (20 PTS)
+Period: 2, Clock: 00:36.30, Score: 81:38, Event: Tatum Free Throw 2 of 3 (21 PTS)
+Period: 2, Clock: 00:36.30, Score: 82:38, Event: Tatum Free Throw 3 of 3 (22 PTS)
+Period: 2, Clock: 00:21.00, Score: 82:38, Event: MISS Curry 26' 3PT Jump Shot
+Period: 2, Clock: 00:19.00, Score: 82:38, Event: Holiday REBOUND (Off:1 Def:5)
+Period: 2, Clock: 00:00.20, Score: 82:38, Event: MISS White 3PT Jump Shot
+Period: 2, Clock: 00:00.20, Score: 82:38, Event: CELTICS Rebound
+Period: 2, Clock: 00:00.00, Score: 82:38, Event: End of 2nd Period (4:39 PM EST)
+Period: 3, Clock: 12:00.00, Score: 82:38, Event: Start of 3rd Period (4:56 PM EST)
+Period: 3, Clock: 11:44.00, Score: 82:38, Event: Tatum P.FOUL (P2.T1) (J.Williams)
+Period: 3, Clock: 11:29.00, Score: 82:40, Event: Jackson-Davis 6' Driving Hook Shot (2 PTS) (Paul 2 AST)
+Period: 3, Clock: 11:10.00, Score: 82:40, Event: MISS Brown 28' 3PT Jump Shot
+Period: 3, Clock: 11:08.00, Score: 82:40, Event: Kuminga REBOUND (Off:0 Def:2)
+Period: 3, Clock: 10:58.00, Score: 82:42, Event: Jackson-Davis 2' Driving Layup (4 PTS) (Kuminga 3 AST)
+Period: 3, Clock: 10:39.00, Score: 85:42, Event: White 3PT Jump Shot (14 PTS) (Holiday 4 AST)
+Period: 3, Clock: 10:29.00, Score: 85:42, Event: MISS Moody 3PT Jump Shot
+Period: 3, Clock: 10:28.00, Score: 85:42, Event: Jackson-Davis REBOUND (Off:1 Def:2)
+Period: 3, Clock: 10:24.00, Score: 85:42, Event: Horford P.FOUL (P2.T2) (N.Buchert)
+Period: 3, Clock: 10:21.00, Score: 85:42, Event: Kuminga Bad Pass Turnover (P1.T9)
+Period: 3, Clock: 10:21.00, Score: 85:42, Event: White STEAL (1 STL)
+Period: 3, Clock: 10:15.00, Score: 88:42, Event: Horford 29' 3PT Running Jump Shot (5 PTS) (White 7 AST)
+Period: 3, Clock: 10:00.00, Score: 88:42, Event: MISS Kuminga 4' Cutting Layup Shot
+Period: 3, Clock: 09:58.00, Score: 88:42, Event: White REBOUND (Off:0 Def:2)
+Period: 3, Clock: 09:49.00, Score: 90:42, Event: Tatum 16' Fadeaway Jumper (24 PTS)
+Period: 3, Clock: 09:36.00, Score: 90:44, Event: Paul 2' Driving Layup (2 PTS)
+Period: 3, Clock: 09:26.00, Score: 92:44, Event: Brown 2' Cutting Dunk Shot (27 PTS) (White 8 AST)
+Period: 3, Clock: 09:06.00, Score: 92:44, Event: Paul Bad Pass Turnover (P2.T10)
+Period: 3, Clock: 09:06.00, Score: 92:44, Event: Horford STEAL (1 STL)
+Period: 3, Clock: 09:00.00, Score: 95:44, Event: Tatum 27' 3PT Jump Shot (27 PTS) (Brown 2 AST)
+Period: 3, Clock: 08:42.00, Score: 95:46, Event: Quinones 6' Driving Finger Roll Layup (5 PTS)
+Period: 3, Clock: 08:42.00, Score: 95:46, Event: White Violation:Defensive Goaltending (J.Williams)
+Period: 3, Clock: 08:24.00, Score: 95:46, Event: MISS Tatum 27' 3PT Step Back Jump Shot
+Period: 3, Clock: 08:22.00, Score: 95:46, Event: CELTICS Rebound
+Period: 3, Clock: 08:17.00, Score: 97:46, Event: Brown 1' Driving Layup (29 PTS)
+Period: 3, Clock: 08:06.00, Score: 97:46, Event: MISS Moody 27' 3PT Jump Shot
+Period: 3, Clock: 08:05.00, Score: 97:46, Event: Jackson-Davis REBOUND (Off:2 Def:2)
+Period: 3, Clock: 07:53.00, Score: 97:46, Event: MISS Quinones 33' 3PT Pullup Jump Shot
+Period: 3, Clock: 07:51.00, Score: 97:46, Event: Jackson-Davis REBOUND (Off:3 Def:2)
+Period: 3, Clock: 07:50.00, Score: 97:48, Event: Jackson-Davis 3' Putback Layup (6 PTS)
+Period: 3, Clock: 07:33.00, Score: 99:48, Event: Horford 3' Turnaround Bank Hook Shot (7 PTS) (Brown 3 AST)
+Period: 3, Clock: 07:21.00, Score: 99:48, Event: MISS Kuminga 26' 3PT Jump Shot
+Period: 3, Clock: 07:20.00, Score: 99:48, Event: Quinones REBOUND (Off:1 Def:2)
+Period: 3, Clock: 07:20.00, Score: 99:48, Event: MISS Quinones 4' Putback Layup
+Period: 3, Clock: 07:18.00, Score: 99:48, Event: White REBOUND (Off:0 Def:3)
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: CELTICS Timeout: Regular (Full 3 Short 0)
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: SUB: Pritchard FOR Tatum
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: SUB: Brissett FOR Holiday
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: SUB: Hauser FOR Brown
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: SUB: Kornet FOR White
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: SUB: Mykhailiuk FOR Horford
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: SUB: Santos FOR Kuminga
+Period: 3, Clock: 07:16.00, Score: 99:48, Event: SUB: Saric FOR Jackson-Davis
+Period: 3, Clock: 06:54.00, Score: 99:48, Event: Pritchard Bad Pass Turnover (P1.T2)
+Period: 3, Clock: 06:54.00, Score: 99:48, Event: Paul STEAL (1 STL)
+Period: 3, Clock: 06:41.00, Score: 99:50, Event: Moody 2' Driving Dunk (11 PTS) (Paul 3 AST)
+Period: 3, Clock: 06:21.00, Score: 99:50, Event: MISS Hauser 25' 3PT Pullup Jump Shot
+Period: 3, Clock: 06:20.00, Score: 99:50, Event: Moody REBOUND (Off:1 Def:3)
+Period: 3, Clock: 06:13.00, Score: 99:50, Event: MISS Paul 25' 3PT Running Pull-Up Jump Shot
+Period: 3, Clock: 06:12.00, Score: 99:50, Event: Pritchard REBOUND (Off:0 Def:5)
+Period: 3, Clock: 06:02.00, Score: 102:50, Event: Mykhailiuk 27' 3PT Jump Shot (3 PTS) (Pritchard 2 AST)
+Period: 3, Clock: 05:50

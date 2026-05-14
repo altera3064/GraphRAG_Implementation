@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GraphRAG Report Framework v002</title>
+  <style>
+    :root{
+      --bg:#f6f8fc; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+      --blue:#2563eb; --green:#16a34a; --orange:#f97316;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.62}
+    main{max-width:1500px;margin:0 auto;padding:24px 18px 80px}
+    .hero{border-radius:22px;padding:24px;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 55%,#0ea5e9 100%)}
+    .hero h1{margin:0 0 8px;font-size:34px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12)}
+    .section{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+    h2{margin:0 0 10px;font-size:26px}
+    h3{margin:14px 0 8px;font-size:18px}
+    p{margin:8px 0}
+    .muted{color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+    .step{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;padding:12px;margin:10px 0;background:#fbfdff}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{border-bottom:1px solid #edf2f7;padding:8px;text-align:left;vertical-align:top;font-size:13px}
+    th{background:#f8fafc}
+    pre{margin:8px 0 0;white-space:pre-wrap;background:#0b1220;color:#dbeafe;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.55}
+    figure{margin:12px 0}
+    figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+    .viz img{width:100%;height:auto;border-radius:10px;border:1px solid #dbe1ea;background:#fff}
+    .note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:13px}
+    @media (max-width:980px){.grid2,.grid4{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>GraphRAG Implementation Report (Framework v002)</h1>
+    <p>Built from the Method-to-Conclusion framework only. Paper content is not copied; this report uses project outputs and evaluation artifacts from our local GraphRAG run.</p>
+    <div class="chips">
+      <span class="chip">Corpus: output-only 50K</span>
+      <span class="chip">Index snapshot: 79 docs / 80 text units</span>
+      <span class="chip">Graph: 607 entities / 438 relationships / 58 communities</span>
+      <span class="chip">Evaluation: q000, q001 × C0/C3/TS/SS</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. Methods</h2>
+
+    <h3>3.1 GraphRAG Workflow</h3>
+
+    <div class="step">
+      <h3>3.1.1 Source Document Preparation</h3>
+      <ul>
+        <li>Source path: <code>workspace/input_output_50k</code></li>
+        <li>Field policy: output-only corpus for higher relation-bearing density.</li>
+        <li>Final indexed document count: <strong>79</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>3.1.2 Text Unit Construction</h3>
+      <ul>
+        <li>Chunk configuration: size 1200, overlap 100.</li>
+        <li>Generated text units: <strong>80</strong>.</li>
+        <li>Total token count across text units: <strong>67,133</strong> (mean 839.16).</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>3.1.3 Entity and Relationship Extraction</h3>
+      <ul>
+        <li>Extracted entities: <strong>607</strong>.</li>
+        <li>Extracted relationships: <strong>438</strong>.</li>
+        <li>Entity types are primarily PERSON / ORGANIZATION / EVENT-style graph mentions.</li>
+      </ul>
+      <div class="grid2">
+        <div class="card">
+          <h3>Workflow example entity output (single text unit)</h3>
+          <table>
+            <thead><tr><th>Entity</th><th>Type</th><th>Degree</th><th>Freq</th></tr></thead>
+            <tbody>
+              <tr><td>BOSTON CELTICS</td><td>ORGANIZATION</td><td>22</td><td>7</td></tr>
+              <tr><td>GOLDEN STATE WARRIORS</td><td>ORGANIZATION</td><td>20</td><td>8</td></tr>
+              <tr><td>STEPHEN CURRY</td><td>PERSON</td><td>3</td><td>7</td></tr>
+              <tr><td>JAYLEN BROWN</td><td>PERSON</td><td>2</td><td>7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Workflow example relationship output (single text unit)</h3>
+          <table>
+            <thead><tr><th>Source</th><th>Target</th><th>Description (short)</th></tr></thead>
+            <tbody>
+              <tr><td>BOSTON CELTICS</td><td>GOLDEN STATE WARRIORS</td><td>Celtics defeated Warriors</td></tr>
+              <tr><td>BOSTON CELTICS</td><td>NBA</td><td>Team-in-league relation</td></tr>
+              <tr><td>STEPHEN CURRY</td><td>GOLDEN STATE WARRIORS</td><td>Player-team relation</td></tr>
+              <tr><td>JAYSON TATUM</td><td>BOSTON CELTICS</td><td>Player-team relation</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>3.1.4 Knowledge Graph Construction and Community Detection</h3>
+      <ul>
+        <li>Total communities: <strong>58</strong>.</li>
+        <li>Level distribution: <code>{0: 18, 1: 34, 2: 6}</code>.</li>
+        <li>In this run, no level-3 community instance was produced in <code>communities.parquet</code>.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>3.1.5 Community Summarization</h3>
+      <ul>
+        <li>Community report objects generated: <strong>58</strong>.</li>
+        <li>Report store: <code>workspace/output/community_reports.parquet</code>.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>3.1.6 Query Synthesis</h3>
+      <ul>
+        <li>Question set size: <strong>2</strong> (q000, q001).</li>
+        <li>Answer conditions: <strong>C0, C3, TS, SS</strong>.</li>
+      </ul>
+      <div class="note">
+        Real workflow chain example:
+        <code>00001_gsw-vs-bos-0022300872.txt</code> →
+        text unit (1066 tokens, 16 entities, 13 relationships) →
+        mapped into root/sub communities →
+        used during condition-specific answer synthesis.
+      </div>
+    </div>
+
+    <h3>3.2 Global Sensemaking Question Generation</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>q000</td><td>Based on the collective game data, what are the overarching competitive narratives and team-level trends that define the current landscape of the NBA across these specific franchises?</td></tr>
+        <tr><td>q001</td><td>Based on the collective game data, which specific teams and player groupings emerge as the primary drivers of major narrative shifts, and how do their recurring performance patterns define the overall competitive landscape of this dataset?</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 Criteria for Evaluating Global Sensemaking</h3>
+    <table>
+      <thead><tr><th>Criterion</th><th>Operational meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Comprehensiveness</td><td>How much relevant scope/evidence is covered.</td></tr>
+        <tr><td>Diversity</td><td>How many distinct aspects or perspectives are captured.</td></tr>
+        <tr><td>Directness</td><td>How directly the answer addresses the prompt intent.</td></tr>
+        <tr><td>Empowerment</td><td>How useful the answer is for follow-up reasoning or decisions.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>4. Analysis</h2>
+
+    <h3>4.1 Experimental Setup</h3>
+    <div class="grid2">
+      <div class="card">
+        <h3>4.1.1 Dataset</h3>
+        <ul>
+          <li>Corpus mode: output-only 50K subset.</li>
+          <li>Indexed docs: 79.</li>
+          <li>Text units: 80.</li>
+          <li>Characters in documents (sum): 285,883.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4.1.2 Conditions</h3>
+        <ul>
+          <li>C0: root-level global summaries.</li>
+          <li>C3: fine-grained community path (logical target condition).</li>
+          <li>TS: source-text map-reduce baseline.</li>
+          <li>SS: simple/basic baseline.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.1.3 Configuration</h3>
+      <table>
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Completion model</td><td>google/gemma-4-26b-a4b-it</td></tr>
+          <tr><td>Embedding model</td><td>intfloat/e5-base-v2</td></tr>
+          <tr><td>Chunking</td><td>size 1200 / overlap 100</td></tr>
+          <tr><td>Evaluation artifacts</td><td><code>workspace/evaluation/experiment_1_2/*</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 Experiment 1 Protocol (LLM-as-a-judge)</h3>
+    <ul>
+      <li>Pairwise comparisons across C0/C3/TS/SS outputs.</li>
+      <li>Criteria: comprehensiveness, diversity, directness, empowerment.</li>
+      <li>Repeated judgments aggregated by majority rule.</li>
+    </ul>
+
+    <h3>4.3 Experiment 2 Protocol (Claim-based)</h3>
+    <ul>
+      <li>Answers decomposed into atomic claims.</li>
+      <li>Comprehensiveness measured by claim count.</li>
+      <li>Diversity measured by claim-cluster diversity.</li>
+      <li>Alignment computed against Experiment 1 pairwise outcomes.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>5. Results</h2>
+
+    <h3>5.1 Experiment 1 Results</h3>
+    <table>
+      <thead><tr><th>criterion</th><th>C0</th><th>C3</th><th>TS</th><th>SS</th></tr></thead>
+      <tbody>
+        <tr><td>comprehensiveness</td><td>66.67</td><td>100</td><td>16.67</td><td>16.67</td></tr>
+        <tr><td>diversity</td><td>66.67</td><td>100</td><td>0</td><td>33.33</td></tr>
+        <tr><td>directness</td><td>16.67</td><td>83.33</td><td>50</td><td>50</td></tr>
+        <tr><td>empowerment</td><td>16.67</td><td>83.33</td><td>16.67</td><td>83.33</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.2 Experiment 2 Results</h3>
+    <table>
+      <thead><tr><th>metric</th><th>C0</th><th>C3</th><th>TS</th><th>SS</th></tr></thead>
+      <tbody>
+        <tr><td>comprehensiveness (claim count)</td><td>38</td><td>40</td><td>22</td><td>18</td></tr>
+        <tr><td>diversity (claim-cluster)</td><td>26.5</td><td>27.5</td><td>17</td><td>13.5</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Judge/claim alignment rate:</strong> 79.17%</p>
+
+    <h3>5.3 Cross-Condition Comparison</h3>
+    <div class="grid2">
+      <div class="card">
+        <h3>10K vs 50K snapshot</h3>
+        <table>
+          <thead><tr><th>Axis</th><th>10K</th><th>50K</th></tr></thead>
+          <tbody>
+            <tr><td>Documents</td><td>1</td><td>79</td></tr>
+            <tr><td>Text units</td><td>9</td><td>80</td></tr>
+            <tr><td>Entities</td><td>56</td><td>607</td></tr>
+            <tr><td>Relationships</td><td>44</td><td>438</td></tr>
+            <tr><td>Communities</td><td>6</td><td>58</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Top communities by size</h3>
+        <table>
+          <thead><tr><th>Root C0 (Top 10)</th><th>Size</th><th>L1 sub-community (Top 10)</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr><td>3</td><td>30</td><td>32 (parent 6)</td><td>16</td></tr>
+            <tr><td>0</td><td>29</td><td>18 (parent 0)</td><td>15</td></tr>
+            <tr><td>17</td><td>25</td><td>24 (parent 3)</td><td>15</td></tr>
+            <tr><td>4</td><td>25</td><td>25 (parent 3)</td><td>15</td></tr>
+            <tr><td>12</td><td>24</td><td>41 (parent 12)</td><td>14</td></tr>
+            <tr><td>16</td><td>21</td><td>29 (parent 5)</td><td>14</td></tr>
+            <tr><td>6</td><td>19</td><td>47 (parent 16)</td><td>12</td></tr>
+            <tr><td>13</td><td>18</td><td>27 (parent 4)</td><td>12</td></tr>
+            <tr><td>7</td><td>18</td><td>44 (parent 14)</td><td>12</td></tr>
+            <tr><td>5</td><td>18</td><td>35 (parent 7)</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>Community Visuals (C0 to C3 assets)</h3>
+    <div class="grid2 viz">
+      <figure class="card">
+        <img src="./assets/c0_root.png" alt="C0 root communities" />
+        <figcaption>C0 root communities</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="./assets/c1_sub.png" alt="C1 sub communities" />
+        <figcaption>C1 sub-communities</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="./assets/c2_fine.png" alt="C2 fine communities" />
+        <figcaption>C2 finer communities</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="./assets/c3_finer.png" alt="C3 leaf communities" />
+        <figcaption>C3 visualization asset (note: no level-3 rows in current parquet run)</figcaption>
+      </figure>
+    </div>
+
+    <h3>Representative answer samples (original text, shortened)</h3>
+    <div class="grid4">
+      <div class="card"><h3>q000 / C0</h3><pre># NBA Competitive Landscape and Team Trends The current NBA landscape is defined by a complex interplay of individual brilliance, significant physical health challenges, and high levels of competitive volatility ...</pre></div>
+      <div class="card"><h3>q000 / C3</h3><pre># NBA Competitive Landscape and Team Trends The current NBA landscape is defined by a complex interplay of individual star dominance, significant player availability challenges, and high levels of performance volatility ...</pre></div>
+      <div class="card"><h3>q001 / TS</h3><pre>Based on the provided analyst notes, the following teams and player groupings drive specific narrative shifts and define the competitive landscape ...</pre></div>
+      <div class="card"><h3>q001 / SS</h3><pre>Based on the provided game data, several teams and player groupings emerge as central figures that drive significant narrative shifts ...</pre></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>6. Discussion</h2>
+    <h3>6.1 Why these outcomes appeared</h3>
+    <ul>
+      <li><strong>C3 strength:</strong> stronger local evidence density, which improves comprehensiveness/diversity for detailed sensemaking prompts.</li>
+      <li><strong>C0 strength:</strong> stronger global coherence and storyline continuity for high-level narrative prompts.</li>
+      <li><strong>TS/SS gap:</strong> baseline retrieval paths have weaker graph-structured evidence chaining, so claim density drops.</li>
+    </ul>
+
+    <h3>6.2 Limitations of current evaluation approach</h3>
+    <ul>
+      <li>Only two benchmark questions were used in this run; variance remains non-trivial.</li>
+      <li>The current run produced no level-3 community rows in parquet output, limiting leaf-depth analysis.</li>
+      <li>Output-only corpus improves extraction density but can compress contextual nuance from metadata/input fields.</li>
+    </ul>
+
+    <h3>6.3 Future work</h3>
+    <ul>
+      <li>Add a mixed-corpus ablation: <code>metadata + output</code> vs output-only.</li>
+      <li>Increase question count and keep judge runs at 3-5 for better stability.</li>
+      <li>Apply edge-confidence filtering and degree-normalized ranking for deeper-level robustness.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>7. Conclusion</h2>
+    <p>Using the framework-aligned structure, this implementation shows that graph-conditioned community reasoning improves global sensemaking quality over simpler baselines, especially on comprehensiveness and diversity. The main practical takeaway is to route broad narrative questions through root-level synthesis while using fine-grained community paths for evidence-dense follow-up analysis. The next milestone is to expand the benchmark set and run controlled ablations on corpus composition and hierarchy depth settings.</p>
+  </section>
+</main>
+</body>
+</html>

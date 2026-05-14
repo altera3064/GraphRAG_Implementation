@@ -1,0 +1,260 @@
+{
+  "questions_count": 2,
+  "conditions": [
+    "C0",
+    "C3",
+    "TS",
+    "SS"
+  ],
+  "judge_runs": 3,
+  "pairwise": {
+    "comprehensiveness": {
+      "C0": 66.67,
+      "C3": 100,
+      "TS": 16.67,
+      "SS": 16.67
+    },
+    "diversity": {
+      "C0": 66.67,
+      "C3": 100,
+      "TS": 0,
+      "SS": 33.33
+    },
+    "directness": {
+      "C0": 16.67,
+      "C3": 83.33,
+      "TS": 50,
+      "SS": 50
+    },
+    "empowerment": {
+      "C0": 16.67,
+      "C3": 83.33,
+      "TS": 16.67,
+      "SS": 83.33
+    }
+  },
+  "claim_based": {
+    "comprehensiveness": {
+      "C0": 38,
+      "C3": 40,
+      "TS": 22,
+      "SS": 18
+    },
+    "diversity": {
+      "C0": 26.5,
+      "C3": 27.5,
+      "TS": 17,
+      "SS": 13.5
+    }
+  },
+  "question_generation": {
+    "users": [
+      "Sports Journalist",
+      "Coach Scout",
+      "Data Analyst",
+      "Broadcast Producer",
+      "Team Editor"
+    ],
+    "tasks_per_user": {
+      "Sports Journalist": 5,
+      "Coach Scout": 5,
+      "Data Analyst": 5,
+      "Broadcast Producer": 5,
+      "Team Editor": 5
+    }
+  },
+  "alignment": [
+    {
+      "question_id": "q000",
+      "pair": "C0 vs C3",
+      "criterion": "comprehensiveness",
+      "llm_winner": 2,
+      "claim_winner": 1,
+      "match": 0
+    },
+    {
+      "question_id": "q000",
+      "pair": "C0 vs C3",
+      "criterion": "diversity",
+      "llm_winner": 2,
+      "claim_winner": 2,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C0 vs TS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C0 vs TS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C0 vs SS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C0 vs SS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C3 vs TS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C3 vs TS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C3 vs SS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "C3 vs SS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "TS vs SS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q000",
+      "pair": "TS vs SS",
+      "criterion": "diversity",
+      "llm_winner": 2,
+      "claim_winner": 1,
+      "match": 0
+    },
+    {
+      "question_id": "q001",
+      "pair": "C0 vs C3",
+      "criterion": "comprehensiveness",
+      "llm_winner": 2,
+      "claim_winner": 2,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C0 vs C3",
+      "criterion": "diversity",
+      "llm_winner": 2,
+      "claim_winner": 1,
+      "match": 0
+    },
+    {
+      "question_id": "q001",
+      "pair": "C0 vs TS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C0 vs TS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C0 vs SS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C0 vs SS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C3 vs TS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C3 vs TS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C3 vs SS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "C3 vs SS",
+      "criterion": "diversity",
+      "llm_winner": 1,
+      "claim_winner": 1,
+      "match": 1
+    },
+    {
+      "question_id": "q001",
+      "pair": "TS vs SS",
+      "criterion": "comprehensiveness",
+      "llm_winner": 2,
+      "claim_winner": 0,
+      "match": 0
+    },
+    {
+      "question_id": "q001",
+      "pair": "TS vs SS",
+      "criterion": "diversity",
+      "llm_winner": 2,
+      "claim_winner": 1,
+      "match": 0
+    }
+  ]
+}
